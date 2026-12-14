@@ -27,6 +27,13 @@ app.use(express.urlencoded({ extended: true }));
 
 // Helper to determine public base URL (supports Vercel, Cloud Run, custom domains)
 export function getBaseUrl(req: express.Request): string {
+  const forwardedHost = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim();
+  const requestHost = forwardedHost || req.get('host');
+  if (requestHost && !requestHost.startsWith('localhost') && !requestHost.startsWith('127.0.0.1')) {
+    const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
+    return `${proto}://${requestHost}`.replace(/\/$/, '');
+  }
+
   // If VERCEL_URL is provided by Vercel
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`.replace(/\/$/, '');
@@ -37,10 +44,9 @@ export function getBaseUrl(req: express.Request): string {
     return process.env.APP_URL.replace(/\/$/, '');
   }
 
-  // Forwarded headers from Vercel / Cloud Run / reverse proxies
-  const proto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'https';
-  const host = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'localhost:3000';
-  return `${proto}://${host}`.replace(/\/$/, '');
+  // Fallback local URL
+  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'http';
+  return `${proto}://${requestHost || 'localhost:3000'}`.replace(/\/$/, '');
 }
 
 // -------------------------------------------------------------

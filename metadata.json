@@ -1,0 +1,6 @@
+{
+  "name": "Bot Builder",
+  "description": "Bot Builder — Instant Telegram Calculator & Auto-Reaction Bot Studio with real-time live log telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

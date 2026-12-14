@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220">
+  <defs>
+    <style>
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes popBounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+      }
+      .flow-line {
+        stroke-dasharray: 8 8;
+        animation: dashFlow 1s linear infinite;
+      }
+      .bounce {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: popBounce 2.2s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <rect width="920" height="220" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Node 1: Telegram -->
+  <g transform="translate(36, 48)">
+    <rect width="185" height="124" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="92" y="38" text-anchor="middle" font-size="24">✈️</text>
+    <text x="92" y="66" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Telegram Updates</text>
+    <text x="92" y="88" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">message • callback</text>
+    <text x="92" y="104" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">channel_post</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="224" y1="110" x2="318" y2="110" stroke="#38bdf8" stroke-width="2.5" class="flow-line" />
+  <polygon points="318,104 330,110 318,116" fill="#38bdf8" />
+
+  <!-- Node 2: Bot Builder Engine -->
+  <g transform="translate(332, 34)">
+    <rect width="246" height="152" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+    <text x="123" y="36" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="15" font-weight="800">⚡ Bot Builder Engine</text>
+    <rect x="18" y="52" width="210" height="36" rx="8" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-opacity="0.4" />
+    <text x="123" y="74" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">🧮 Mathjs AST Evaluator</text>
+    <rect x="18" y="98" width="210" height="36" rx="8" fill="#78350f" fill-opacity="0.4" stroke="#f59e0b" stroke-opacity="0.45" />
+    <text x="123" y="120" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">🔥 Auto-Reaction + Retry</text>
+  </g>
+
+  <!-- Arrow 2a (Top) -->
+  <path d="M580,82 C620,82 625,58 668,58" fill="none" stroke="#10b981" stroke-width="2.5" class="flow-line" />
+  <polygon points="668,52 680,58 668,64" fill="#10b981" />
+
+  <!-- Arrow 2b (Bottom) -->
+  <path d="M580,138 C620,138 625,162 668,162" fill="none" stroke="#f59e0b" stroke-width="2.5" class="flow-line" />
+  <polygon points="668,156 680,162 668,168" fill="#f59e0b" />
+
+  <!-- Node 3a: Telegram Reply / Reaction -->
+  <g transform="translate(684, 22)">
+    <rect width="200" height="76" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="32" y="46" text-anchor="middle" font-size="22" class="bounce">🔥</text>
+    <text x="118" y="36" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Instant Response</text>
+    <text x="118" y="55" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Reply / Keypad / React</text>
+  </g>
+
+  <!-- Node 3b: SSE Live Logs -->
+  <g transform="translate(684, 122)">
+    <rect width="200" height="76" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+    <text x="32" y="46" text-anchor="middle" font-size="22" class="bounce">📡</text>
+    <text x="118" y="36" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SSE Live Telemetry</text>
+    <text x="118" y="55" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Real-time Log Inspector</text>
+  </g>
+</svg>
